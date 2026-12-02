@@ -1,9 +1,8 @@
 # CODEGUARD
 ### Software Supply-Chain Risk Analyzer
 
-> A proof-of-concept tool for inspecting software dependency metadata, producing an SBOM-oriented inventory, and prioritising dependency risks for developer review.
+> A software supply-chain risk analysis system for dependency inventory, SBOM generation, and explainable prioritisation of software-component risks.
 
-**Status:** In design · Proof of concept planned
 
 ## 1. Problem
 
@@ -19,7 +18,7 @@ CODEGUARD explores a developer-focused workflow for dependency visibility and ri
 - Enrich dependency records with vulnerability information from an appropriate public source.
 - Prioritise findings using explainable factors rather than severity alone.
 
-## 3. Proposed architecture
+## 3. System architecture
 
 ```mermaid
 flowchart TD
@@ -32,7 +31,7 @@ flowchart TD
     H[Configuration and policy] --> F
 ```
 
-## 4. Planned proof-of-concept features
+## 4. Core components
 
 | Component | Responsibility |
 |---|---|
@@ -43,13 +42,13 @@ flowchart TD
 | Risk triage | Explain prioritisation factors and uncertainty |
 | Report | Present actionable findings for developer review |
 
-## 5. Evaluation plan
+## 5. Evaluation methodology
 
 The prototype will be tested against small projects with known dependency trees and documented advisory examples. Evaluation will examine parsing correctness, dependency coverage, version matching, duplicate handling, and the clarity of prioritisation explanations.
 
 Vulnerability data can be incomplete or delayed; the tool will report data-source and timestamp context. No scan coverage or detection-rate claims are made yet.
 
-## 6. Proposed technology
+## 6. Technology stack
 
 - Python
 - Standard package-manifest formats for the selected ecosystem
@@ -74,9 +73,6 @@ The initial version will deliberately support a limited ecosystem rather than cl
 
 CODEGUARD is intended for defensive software maintenance. It will analyse dependency metadata and report risks; it is not an exploit tool, malware scanner, or guarantee that a project is secure. Findings require human review and should be interpreted in the context of how a dependency is used.
 
-## 9. Current state
-
-This repository currently documents the project concept and implementation plan. Source code, screenshots, and measured results will be added as development progresses.
 
 ---
 *Exploring practical visibility and risk prioritisation in software supply chains.*
