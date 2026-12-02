@@ -20,16 +20,50 @@ CODEGUARD explores a developer-focused workflow for dependency visibility and ri
 
 ## 3. System architecture
 
+CODEGUARD is organised as a dependency-analysis pipeline that converts project manifests and lockfiles into a structured component inventory. The inventory is enriched with vulnerability-advisory data, prioritised using transparent criteria, and presented as a developer-facing report.
+
 ```mermaid
 flowchart TD
-    A[Project manifests and lockfiles] --> B[Dependency parser]
-    B --> C[Dependency graph]
-    C --> D[Component inventory / SBOM]
-    D --> E[Vulnerability data]
-    E --> F[Risk prioritisation]
-    F --> G[Developer report]
-    H[Configuration and policy] --> F
+    subgraph Input["1. Project inputs"]
+        A[Dependency manifests]
+        B[Lockfiles]
+        C[Scan configuration]
+    end
+    subgraph Analysis["2. Dependency analysis"]
+        A --> D[Format-specific parsers]
+        B --> D
+        D --> E[Package and version normalisation]
+        E --> F[Dependency graph builder]
+        F --> G[Component inventory]
+        G --> H[SBOM generator]
+    end
+    subgraph Intelligence["3. Vulnerability intelligence"]
+        G --> I[Advisory matching]
+        J[Public vulnerability sources] --> I
+        I --> K[Finding validation and deduplication]
+        C --> L[Risk policy configuration]
+        K --> M[Risk prioritisation]
+        L --> M
+    end
+    subgraph Output["4. Reporting"]
+        H --> N[SBOM output]
+        M --> O[Finding explanations]
+        O --> P[Developer report]
+        N --> P
+    end
 ```
+
+**Architectural layers**
+
+1. **Input layer:** Accepts supported package manifests, lockfiles, and scan configuration.
+2. **Parsing layer:** Extracts package identifiers, versions, and dependency relationships from supported formats.
+3. **Dependency modelling layer:** Normalises package records and builds a dependency graph to represent direct and transitive relationships.
+4. **Inventory layer:** Produces a component inventory and exports it in a documented SBOM format.
+5. **Advisory intelligence layer:** Matches package and version information against selected vulnerability-advisory sources, retaining source context.
+6. **Risk analysis layer:** Deduplicates findings and prioritises them using explainable factors such as advisory severity and dependency context.
+7. **Reporting layer:** Presents the SBOM and prioritised findings for developer review.
+
+**Data flow:** Parsed dependencies are normalised and assembled into an inventory. The inventory is used both for SBOM generation and advisory matching. Matched findings are reviewed, prioritised, and combined with the inventory in the final report.
 
 ## 4. Core components
 
