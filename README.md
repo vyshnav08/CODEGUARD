@@ -24,30 +24,30 @@ CODEGUARD is organised as a dependency-analysis pipeline that converts project m
 
 ```mermaid
 flowchart TD
-    subgraph Input["1. Project inputs"]
-        A[Dependency manifests]
+    subgraph Inputs["INPUTS"]
+        A[Manifests]
         B[Lockfiles]
-        C[Scan configuration]
+        C[Scan settings]
     end
-    subgraph Analysis["2. Dependency analysis"]
-        A --> D[Format-specific parsers]
+    subgraph Parse["DEPENDENCY ANALYSIS"]
+        A --> D[Parse packages]
         B --> D
-        D --> E[Package and version normalisation]
-        E --> F[Dependency graph builder]
+        D --> E[Normalise versions]
+        E --> F[Build dependency graph]
         F --> G[Component inventory]
-        G --> H[SBOM generator]
+        G --> H[Generate SBOM]
     end
-    subgraph Intelligence["3. Vulnerability intelligence"]
-        G --> I[Advisory matching]
-        J[Public vulnerability sources] --> I
-        I --> K[Finding validation and deduplication]
-        C --> L[Risk policy configuration]
-        K --> M[Risk prioritisation]
+    subgraph Risk["VULNERABILITY ANALYSIS"]
+        G --> I[Match advisories]
+        J[Vulnerability feeds] --> I
+        I --> K[Validate findings]
+        C --> L[Risk policy]
+        K --> M[Prioritise risks]
         L --> M
     end
-    subgraph Output["4. Reporting"]
-        H --> N[SBOM output]
-        M --> O[Finding explanations]
+    subgraph Report["REPORTING"]
+        H --> N[SBOM file]
+        M --> O[Explain findings]
         O --> P[Developer report]
         N --> P
     end
