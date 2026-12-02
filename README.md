@@ -69,10 +69,11 @@ The initial version will deliberately support a limited ecosystem rather than cl
 - [ ] Test against known dependency examples
 - [ ] Document coverage gaps and false-positive cases
 
-## 8. Scope and limitations
+## 8. Scope and design boundaries
 
-CODEGUARD is intended for defensive software maintenance. It will analyse dependency metadata and report risks; it is not an exploit tool, malware scanner, or guarantee that a project is secure. Findings require human review and should be interpreted in the context of how a dependency is used.
+CODEGUARD focuses on static analysis of software dependency manifests and lockfiles for a clearly defined package ecosystem. Its scope includes dependency inventory, dependency-relationship analysis, SBOM generation, advisory matching, and explainable prioritisation of findings.
 
+The accuracy and completeness of results depend on supported file formats, available version information, and the freshness and coverage of external vulnerability data. The tool does not perform dynamic application testing, source-code security analysis, exploit validation, or guarantee that a software project is free of vulnerabilities. Findings are intended to support developer review rather than replace it.
 
 ---
 *Exploring practical visibility and risk prioritisation in software supply chains.*
